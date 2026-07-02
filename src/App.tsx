@@ -26,29 +26,25 @@ const LoadingScreen: React.FC<{ isGpuReady: boolean }> = ({ isGpuReady }) => {
   useEffect(() => {
     if (!isGpuReady) return;
 
-    // Mark as started once we actually have files in the queue
     if (total > 0 && !hasStarted) {
       setHasStarted(true)
     }
 
-    let compileTimer: NodeJS.Timeout;
+    // THE FIX: Platform-agnostic typing for the timer! No more NodeJS errors!
+    let compileTimer: ReturnType<typeof setTimeout>;
 
-    // If we have started, progress is 100%, and no loaders are currently active
     if (hasStarted && progress === 100 && !active) {
-      // THE FIX: Wait 2 full seconds for mobile GPUs to compile shaders and paint the canvas!
       compileTimer = setTimeout(() => {
         setIsFullyLoaded(true)
         setTimeout(() => setIsHidden(true), 1000)
       }, 2000)
     }
 
-    // If 'active' becomes true again, or progress drops, this cleans up the timer and waits
     return () => clearTimeout(compileTimer)
   }, [isGpuReady, hasStarted, progress, active, total])
 
   if (isHidden) return null;
 
-  // Prevent the "100 -> 0" flash by forcing 0 until it actually starts
   const displayProgress = hasStarted ? Math.round(progress) : 0;
 
   return (
@@ -91,7 +87,6 @@ const App: React.FC = () => {
     <>
       <LoadingScreen isGpuReady={isGpuReady} />
       
-      {/* We wait to mount the Experience until we know if we need the Mobile or Desktop models */}
       {isGpuReady && (
         <>
           <Experience />
