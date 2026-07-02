@@ -20,8 +20,8 @@ const MobileBakedCube: React.FC = () => {
   ])
 
   colorMap.flipY = false; normalMap.flipY = false; roughnessMap.flipY = false; metalnessMap.flipY = false;
-  const envMap = useEnvironment({ preset: 'city' }) 
-  // const envMap = useEnvironment({ files: '/textures/custom_env.hdr' })
+  //const envMap = useEnvironment({ preset: 'city' }) 
+  const envMap = useEnvironment({ files: '/textures/hdrenv.hdr' })
   // Adding weightless floating and slow rotation!
   useFrame((state) => {
     if (shellRef.current) {

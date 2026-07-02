@@ -5,7 +5,7 @@ import TimelineBridge from '../core/timeline/TimelineBridge'
 import GlassShell from './GlassShell'
 import InnerWorldEnvironment from './InnerWorldEnvironment'
 import GemAura from './GemAura' // YOUR ORIGINAL GEM AURA RESTORED
-import { Perf } from 'r3f-perf'
+// import { Perf } from 'r3f-perf'
 
 const Scene: React.FC = () => {
   return (
@@ -30,7 +30,7 @@ const Experience: React.FC = () => {
   return (
     <div id="webgl-root" className="webgl-layer fixed inset-0 z-0">
       <Canvas
-        dpr={isLowEnd ? 1 : [1, 2]}
+        dpr={isLowEnd ? 1.5 : [1.5, 2]}
         gl={{
           antialias: !isLowEnd, // Saves massive bandwidth on mobile
           alpha: true,
@@ -39,7 +39,7 @@ const Experience: React.FC = () => {
         camera={{ fov: 45, near: 0.01, far: 500, position: [0, 0, 12] }}
         shadows={!isLowEnd} // Off entirely on mobile!
       >
-        <Perf />
+        {/* <Perf /> */}
         <Suspense fallback={null}>
           <Scene />
         </Suspense>

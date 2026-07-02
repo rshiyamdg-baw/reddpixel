@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { goBack, goDeeper, FIRST_INTERIOR_PHASE } from '../../core/timeline/cinematicController'
 import { useExperience } from '../../stores/useExperience'
 
@@ -8,12 +8,39 @@ const TraversalControls: React.FC = () => {
   const isTransitioning = useExperience((state) => state.isTransitioning)
 
   const [isPending, setIsPending] = useState<boolean>(false)
+  
+  // THE NEW STATE: Tracks if the UI is obscured by a lightbox
+  const [isObscured, setIsObscured] = useState<boolean>(false)
+
+  // THE ALL-SEEING EYE: Watches the document body for the silencing charm!
+  useEffect(() => {
+    // Helper function to check the current status
+    const checkClass = () => {
+      setIsObscured(document.body.classList.contains('hide-global-nav'))
+    }
+    
+    // 1. Check immediately on mount
+    checkClass()
+
+    // 2. Summon the MutationObserver to watch for changes
+    const observer = new MutationObserver((mutations) => {
+      mutations.forEach((mutation) => {
+        if (mutation.attributeName === 'class') {
+          checkClass()
+        }
+      })
+    })
+
+    // 3. Command the observer to watch the body's attributes
+    observer.observe(document.body, { attributes: true })
+
+    // 4. Banish the observer when the component unmounts to prevent memory leaks!
+    return () => observer.disconnect()
+  }, [])
 
   if (!show) return null
 
   const canGoBack = currentPhase >= FIRST_INTERIOR_PHASE && !isTransitioning
-  
-  // THE FIX: Unlocked! You can now click "Next" on Phase 3 to trigger the Blackout Loop!
   const canGoDeeper = !isTransitioning
 
   const handleRedClick = () => {
@@ -29,7 +56,13 @@ const TraversalControls: React.FC = () => {
   }
 
   return (
-    <nav aria-label="Dimensional traversal" className="pointer-events-auto fixed bottom-6 sm:bottom-10 left-1/2 z-50 flex h-16 w-40 -translate-x-1/2 items-center justify-between">
+    <nav 
+      aria-label="Dimensional traversal" 
+      // THE FIX: Dynamic classes that fade out and slide the nav down when obscured!
+      className={`fixed bottom-6 sm:bottom-10 left-1/2 z-50 flex h-16 w-40 -translate-x-1/2 items-center justify-between transition-all duration-500 ease-in-out ${
+        isObscured ? 'opacity-0 pointer-events-none translate-y-10' : 'opacity-100 pointer-events-auto translate-y-0'
+      }`}
+    >
       
       {/* PREVIOUS BUTTON (BLUE) */}
       <button

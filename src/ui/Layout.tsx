@@ -2,7 +2,7 @@ import React, { useEffect } from 'react'
 import { destroyCinematicController } from '../core/timeline/cinematicController'
 import { initExperience } from '../core/bootstrap/initExperience'
 
-import PhaseIndicator from './overlay/PhaseIndicator'
+
 import TraversalControls from './navigation/TraversalControls'
 import CustomCursor from './overlay/CustomCursor'
 import GuidanceOverlay from './GuidanceOverlay' 
@@ -26,7 +26,7 @@ const Layout: React.FC = () => {
       <main className="h-full w-full px-4 sm:px-6 md:px-10 lg:px-16">
         
         {/* GLOBAL NAVIGATION */}
-        <PhaseIndicator />
+        
         <TraversalControls />
         <GuidanceOverlay />
         <LandingFooter />

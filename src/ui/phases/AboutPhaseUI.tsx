@@ -4,18 +4,18 @@ import { useGSAP } from '@gsap/react'
 import { useExperience, MODES } from '../../stores/useExperience'
 
 const EXPERIENCES = [
-  { title: "Freelance Architect", duration: "3 YRS", role: "Creative WebGL" },
-  { title: "UI/UX Engineer", duration: "2 YRS", role: "System Design" },
+  { title: "Freelance Architect", duration: "3 YRS", role: "Creative WebGL/Maya/Unity/" },
+  { title: "UI/Web Designer", duration: "2 YRS", role: "System Design/Ecommerce" },
   { title: "Tower Technician", duration: "1 YR", role: "Hardware/RF" }
 ]
 
 const LANGUAGES = [
   { name: "PERSIAN", level: "NATIVE", pct: "w-[100%]" },
   { name: "ENGLISH", level: "FLUENT", pct: "w-[90%]" },
-  { name: "GERMAN", level: "B2", pct: "w-[75%]" }
+  { name: "GERMAN", level: "B1", pct: "w-[65%]" }
 ]
 
-const SKILLS = ['REACT', 'THREE.JS', 'GSAP', 'GLSL', 'TYPESCRIPT', 'TAILWIND']
+const SKILLS = ['REACT', 'THREE.JS', 'GSAP', 'GLSL', 'TYPESCRIPT', 'TAILWIND', 'AND MORE...']
 
 const PersianNode = ({ className = "w-4 h-4" }: { className?: string }) => (
   <div className={`relative flex items-center justify-center ${className}`}>
@@ -99,20 +99,20 @@ const AboutPhaseUI: React.FC = () => {
              {/* Top Half */}
              <div className="absolute bottom-1/2 left-10 w-full flex flex-col justify-end pb-8">
                 <div className="flex items-center gap-6 mb-8">
-                   <div className="desk-top relative w-16 h-16 border border-red-500/50 p-1 rotate-45  shadow-[0_10px_20px_rgba(0,0,0,0.8)]">
+                   <div className="desk-top relative w-36 h-36 border border-red-500/50 p-1 rotate-45  shadow-[0_10px_20px_rgba(0,0,0,0.8)]">
                        <img src="/images/profile.png" alt="Profile" className="w-full h-full object-cover -rotate-45 opacity-80 mix-blend-luminosity" />
                    </div>
                    <div className="desk-top">
-                       <h2 className="text-3xl font-light tracking-[0.2em] text-red-100">THE ARCHITECT</h2>
+                       <h2 className="text-4xl font-light tracking-[0.2em] text-red-100">THE ARCHITECT</h2>
                        <p className="text-xs text-red-500/80 tracking-widest uppercase mt-1">Creative Developer</p>
                    </div>
                 </div>
-                <p className="desk-top text-xs tracking-wide text-red-100/70 leading-relaxed font-light max-w-[90%] mb-6 drop-shadow-md">
+                <p className="desk-top text-s tracking-wide text-red-100/70 leading-relaxed font-light max-w-[90%] mb-6 drop-shadow-md">
                   Bridging raw hardware graphics and buttery-smooth user interfaces. I forge unbreakable DOM architectures and weave WebGL mathematics into pure visual poetry.
                 </p>
                 <div className="desk-top flex flex-wrap gap-2 max-w-[90%]">
                   {SKILLS.map(skill => (
-                      <span key={skill} className="border border-red-900/50 px-2 py-1 bg-[#050000]/60 backdrop-blur-sm text-[9px] text-red-400 font-bold tracking-widest shadow-lg">{skill}</span>
+                      <span key={skill} className="border border-red-900/50 px-2 py-1 bg-[#050000]/60 backdrop-blur-sm text-[12px] text-red-400 font-bold tracking-widest shadow-lg">{skill}</span>
                   ))}
                 </div>
              </div>
@@ -124,11 +124,11 @@ const AboutPhaseUI: React.FC = () => {
                     {EXPERIENCES.map((exp, i) => (
                       <div key={i} className="relative">
                         <div className={`absolute -left-[23px] top-1 w-2 h-2 rotate-45 ${i === 0 ? 'bg-red-600 shadow-[0_0_8px_#dc2626]' : 'border border-red-500'}`} />
-                        <h4 className="text-xs tracking-wider text-red-100 uppercase drop-shadow-md">{exp.title}</h4>
+                        <h4 className="text-s tracking-wider text-red-100 uppercase drop-shadow-md">{exp.title}</h4>
                         <div className="flex gap-2 mt-1 items-center">
-                          <p className="text-[9px] text-red-500/70 tracking-widest">{exp.duration}</p>
-                          <span className="text-[9px] text-red-800/50">|</span>
-                          <p className="text-[9px] text-red-400/60 tracking-widest">{exp.role}</p>
+                          <p className="text-[10px] text-red-500/70 tracking-widest">{exp.duration}</p>
+                          <span className="text-[10px] text-red-800/50">|</span>
+                          <p className="text-[10px] text-red-400/60 tracking-widest">{exp.role}</p>
                         </div>
                       </div>
                     ))}
@@ -137,7 +137,7 @@ const AboutPhaseUI: React.FC = () => {
                 <div className="flex-1 space-y-4 max-w-[200px]">
                   {LANGUAGES.map(lang => (
                     <div key={lang.name} className="desk-bot">
-                      <div className="flex justify-between text-[9px] text-red-400 mb-1 tracking-widest drop-shadow-md"><span>{lang.name}</span><span>{lang.level}</span></div>
+                      <div className="flex justify-between text-[10px] text-red-400 mb-1 tracking-widest drop-shadow-md"><span>{lang.name}</span><span>{lang.level}</span></div>
                       <div className="w-full h-[1px] bg-red-900/30"><div className={`${lang.pct} h-full bg-red-500 shadow-[0_0_8px_#ef4444]`} /></div>
                     </div>
                   ))}
@@ -169,8 +169,8 @@ const AboutPhaseUI: React.FC = () => {
                        <img src="/images/profile.png" alt="Profile" className="w-full h-full object-cover -rotate-45 opacity-80 mix-blend-luminosity" />
                    </div>
                    <div className="mob-top">
-                       <h2 className="text-[13px] font-bold tracking-[0.2em] text-red-100 drop-shadow-lg">Rshiya</h2>
-                       <p className="text-[8px] text-red-500/90 tracking-widest mt-1 uppercase">Creative Engineer</p>
+                       <h2 className="text-[13px] font-bold tracking-[0.2em] text-red-100 drop-shadow-lg">ReddPixel Studio</h2>
+                       <p className="text-[8px] text-red-500/90 tracking-widest mt-1 uppercase">Creative Engineering</p>
                    </div>
                 </div>
 
