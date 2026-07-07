@@ -9,20 +9,19 @@ const TraversalControls: React.FC = () => {
 
   const [isPending, setIsPending] = useState<boolean>(false)
   
-  // THE NEW STATE: Tracks if the UI is obscured by a lightbox
+  // THE NEW STATE: Tracks if the UI is obscured by a showcase or lightbox!
   const [isObscured, setIsObscured] = useState<boolean>(false)
 
   // THE ALL-SEEING EYE: Watches the document body for the silencing charm!
   useEffect(() => {
-    // Helper function to check the current status
     const checkClass = () => {
       setIsObscured(document.body.classList.contains('hide-global-nav'))
     }
     
-    // 1. Check immediately on mount
+    // Check immediately on mount
     checkClass()
 
-    // 2. Summon the MutationObserver to watch for changes
+    // Summon the MutationObserver to watch for changes
     const observer = new MutationObserver((mutations) => {
       mutations.forEach((mutation) => {
         if (mutation.attributeName === 'class') {
@@ -31,10 +30,10 @@ const TraversalControls: React.FC = () => {
       })
     })
 
-    // 3. Command the observer to watch the body's attributes
+    // Command the observer to watch the body's attributes
     observer.observe(document.body, { attributes: true })
 
-    // 4. Banish the observer when the component unmounts to prevent memory leaks!
+    // Banish the observer when the component unmounts to prevent memory leaks!
     return () => observer.disconnect()
   }, [])
 

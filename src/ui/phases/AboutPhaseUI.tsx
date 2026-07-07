@@ -97,20 +97,33 @@ const AboutPhaseUI: React.FC = () => {
              <div className="desk-line absolute left-0 top-1/2 -translate-y-1/2 w-[120%] h-[1px] bg-gradient-to-r from-red-500 to-transparent opacity-60 z-0" />
 
              {/* Top Half */}
-             <div className="absolute bottom-1/2 left-10 w-full flex flex-col justify-end pb-8">
-                <div className="flex items-center gap-6 mb-8">
-                   <div className="desk-top relative w-36 h-36 border border-red-500/50 p-1 rotate-45  shadow-[0_10px_20px_rgba(0,0,0,0.8)]">
+             <div className="absolute bottom-1/2 left-10 w-full flex flex-col justify-end ">
+                <div className="flex items-center gap-6 mb-1">
+                   <div className="desk-top relative w-34 h-34 border border-red-500/50 p-1 rotate-45  shadow-[0_10px_20px_rgba(0,0,0,0.8)]">
                        <img src="/images/profile.png" alt="Profile" className="w-full h-full object-cover -rotate-45 opacity-80 mix-blend-luminosity" />
                    </div>
                    <div className="desk-top">
-                       <h2 className="text-4xl font-light tracking-[0.2em] text-red-100">THE ARCHITECT</h2>
-                       <p className="text-xs text-red-500/80 tracking-widest uppercase mt-1">Creative Developer</p>
+                       <h2 className="text-2xl font-light tracking-[0.2em] text-red-100">THE ARCHITECT</h2>
+                       <p className="text-xs text-red-500/80 tracking-widest uppercase mt-1">"I build things — on screen and in server rooms</p>
                    </div>
                 </div>
-                <p className="desk-top text-s tracking-wide text-red-100/70 leading-relaxed font-light max-w-[90%] mb-6 drop-shadow-md">
-                  Bridging raw hardware graphics and buttery-smooth user interfaces. I forge unbreakable DOM architectures and weave WebGL mathematics into pure visual poetry.
+                <p className="desk-top text-xs tracking-wide text-red-100/70 leading-relaxed font-light max-w-[90%] mb-3 drop-shadow-md">
+                I'm a frontend developer with a Bachelor's degree in
+Information Technology. Most of what I know I taught
+myself — nights spent building small projects, breaking
+things, and rebuilding them properly. That habit turned
+into real work: a full 3D web experience for an
+architecture studio, an ongoing personal game project,
+and freelance design work along the way.
+Development has been the constant thread — I've built a
+number of websites over the years, some of which are
+no longer online. Alongside that, I've also done handson technical work: installing and doing basic setup of
+network equipment (MikroTik-based), troubleshooting
+radio towers, and electrical installation work in
+commercial buildings. It's a different kind of problemsolving, and it's part of why I pick up new tools quickly.
+I'm open to relocating for the right opportunity
                 </p>
-                <div className="desk-top flex flex-wrap gap-2 max-w-[90%]">
+                <div className="desk-top flex flex-wrap gap-2 max-w-[90%] mb-2 ">
                   {SKILLS.map(skill => (
                       <span key={skill} className="border border-red-900/50 px-2 py-1 bg-[#050000]/60 backdrop-blur-sm text-[12px] text-red-400 font-bold tracking-widest shadow-lg">{skill}</span>
                   ))}
@@ -123,7 +136,7 @@ const AboutPhaseUI: React.FC = () => {
                   <div className="desk-bot border-l border-red-900/50 pl-5 space-y-5">
                     {EXPERIENCES.map((exp, i) => (
                       <div key={i} className="relative">
-                        <div className={`absolute -left-[23px] top-1 w-2 h-2 rotate-45 ${i === 0 ? 'bg-red-600 shadow-[0_0_8px_#dc2626]' : 'border border-red-500'}`} />
+                        <div className={`absolute -left-[23px] top- w-2 h-2 rotate-45 ${i === 0 ? 'bg-red-600 shadow-[0_0_8px_#dc2626]' : 'border border-red-500'}`} />
                         <h4 className="text-s tracking-wider text-red-100 uppercase drop-shadow-md">{exp.title}</h4>
                         <div className="flex gap-2 mt-1 items-center">
                           <p className="text-[10px] text-red-500/70 tracking-widest">{exp.duration}</p>
@@ -175,7 +188,20 @@ const AboutPhaseUI: React.FC = () => {
                 </div>
 
                 <p className="mob-top text-[10px] tracking-wide text-red-100/80 leading-relaxed font-light mb-6 drop-shadow-md">
-                  Bridging raw hardware and buttery UI with unbreakable WebGL DOM architecture.
+                I'm a frontend developer with a Bachelor's degree in
+                Information Technology. Most of what I know I taught
+                myself — nights spent building small projects, breaking
+                things, and rebuilding them properly. That habit turned
+                into real work: a full 3D web experience for an
+                architecture studio, an ongoing personal game project,
+                and freelance design work along the way.
+                Development has been the constant thread — I've built a
+                number of websites over the years, some of which are
+                no longer online. Alongside that, I've also done handson technical work: installing and doing basic setup of
+                network equipment (MikroTik-based), troubleshooting
+                radio towers, and electrical installation work in
+                commercial buildings. It's a different kind of problemsolving, and it's part of why I pick up new tools quickly.
+                I'm open to relocating for the right opportunity
                 </p>
 
                 <div className="mob-top flex flex-wrap gap-1.5 justify-start mb-6">

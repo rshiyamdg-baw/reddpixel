@@ -12,13 +12,14 @@ export type ModeType = typeof MODES[keyof typeof MODES];
 
 interface ExperienceState {
   currentPhase: number;
-  mode: ModeType; // <-- Use the new type here
+  mode: ModeType; 
   isTransitioning: boolean;
   isMobile: boolean;
   isLowEnd: boolean;
-  
+  isCubeReady: boolean;
+  setCubeReady: () => void;
   setPhase: (phase: number) => void;
-  setMode: (mode: ModeType) => void; // <-- And here
+  setMode: (mode: ModeType) => void; 
   setIsTransitioning: (status: boolean) => void;
   setHardwareProfile: (isMobile: boolean, isLowEnd: boolean) => void;
   showTraversalControls: () => boolean;
@@ -30,7 +31,8 @@ export const useExperience = create<ExperienceState>((set, get) => ({
   isTransitioning: false,
   isMobile: false,
   isLowEnd: false,
-  
+  isCubeReady: false,
+  setCubeReady: () => set({ isCubeReady: true }),
   setPhase: (phase) => set({ currentPhase: phase }),
   setMode: (mode) => set({ mode }),
   setIsTransitioning: (status) => set({ isTransitioning: status }),

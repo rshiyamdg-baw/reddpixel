@@ -1,9 +1,11 @@
-import React, { useMemo } from 'react'
+import React, { useMemo, useEffect } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { BoxGeometry, MeshPhysicalMaterial, DoubleSide, MeshDepthMaterial, RGBADepthPacking } from 'three'
 import { useExperience } from '../stores/useExperience'
 import { goDeeper } from '../core/timeline/cinematicController'
 import { worldState } from './worldState'
+
+
 
 const CUBE_HALF = 1.0
 
@@ -13,13 +15,13 @@ interface Props {
 
 const DesktopProceduralCube: React.FC<Props> = ({ shellRef }) => {
   const currentPhase = useExperience((state) => state.currentPhase)
-
+  const setCubeReady = useExperience((state) => state.setCubeReady)
   const { geometry, material, depthMaterial } = useMemo(() => {
     const geo = new BoxGeometry(CUBE_HALF * 2.0, CUBE_HALF * 2.0, CUBE_HALF * 2.0)
 
     const mat = new MeshPhysicalMaterial({
       color: 0xffffff, transmission: 1.0, opacity: 1.0, metalness: 0.1, roughness: 0.0,
-      ior: 1.5, thickness: 1.5, clearcoat: 1.0, clearcoatRoughness: 0.05,
+      ior: 2.2, thickness: 1.5, clearcoat: 1.0, clearcoatRoughness: 0.05,
       side: DoubleSide, transparent: true, depthWrite: true       
     })
 
@@ -78,6 +80,14 @@ const DesktopProceduralCube: React.FC<Props> = ({ shellRef }) => {
     depthMat.customProgramCacheKey = () => 'vitrail_hollow_shadow_v1'
     return { geometry: geo, material: mat, depthMaterial: depthMat }
   }, [])
+
+  useEffect(() => {
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        setCubeReady()
+      })
+    })
+  }, [setCubeReady])
 
   useFrame(() => {
     if (shellRef.current) {

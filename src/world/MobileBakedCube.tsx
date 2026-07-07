@@ -1,4 +1,4 @@
-import React, { useRef } from 'react'
+import React, { useRef, useEffect } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { useTexture, useEnvironment, useGLTF } from '@react-three/drei' 
 import { useExperience } from '../stores/useExperience'
@@ -9,7 +9,7 @@ import { Mesh, DoubleSide } from 'three'
 const MobileBakedCube: React.FC = () => {
   const currentPhase = useExperience((state) => state.currentPhase)
   const shellRef = useRef<Mesh>(null)
-
+  const setCubeReady = useExperience((state) => state.setCubeReady)
   const { nodes } = useGLTF('/models/mobile_glass_box.glb') as any
 
   const [colorMap, normalMap, roughnessMap, metalnessMap] = useTexture([
@@ -20,6 +20,14 @@ const MobileBakedCube: React.FC = () => {
   ])
 
   colorMap.flipY = false; normalMap.flipY = false; roughnessMap.flipY = false; metalnessMap.flipY = false;
+  
+  useEffect(() => {
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        setCubeReady()
+      })
+    })
+  }, [setCubeReady])
   //const envMap = useEnvironment({ preset: 'city' }) 
   const envMap = useEnvironment({ files: '/textures/hdrenv.hdr' })
   // Adding weightless floating and slow rotation!

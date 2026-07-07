@@ -4,21 +4,27 @@ import { useExperience } from './stores/useExperience'
 import Experience from './world/Experience'
 import Layout from './ui/Layout'
 
+// ========================================================
+// THE GRAND ARCHIVIST OF LOADING
+// ========================================================
 const LoadingScreen: React.FC<{ isGpuReady: boolean }> = ({ isGpuReady }) => {
-  const { progress, active, total } = useProgress()
+  const { progress, total } = useProgress()
   
+  // THE MASTER LOCK: We ask the store if the Scene is actually compiled and painted!
+  const isCubeReady = useExperience((state) => state.isCubeReady)
+
   const [isFullyLoaded, setIsFullyLoaded] = useState(false)
   const [isHidden, setIsHidden] = useState(false)
-  
-  // Tracks if the Three.js loaders have actually started grabbing files
   const [hasStarted, setHasStarted] = useState(false)
 
-  // 1. The Failsafe (Never trap the user indefinitely)
+  // 1. The Failsafe (Never trap the user indefinitely. 10 seconds absolute max)
   useEffect(() => {
     const failsafe = setTimeout(() => {
       setIsFullyLoaded(true)
-      setTimeout(() => setIsHidden(true), 1000)
-    }, 8000) // 8 Seconds maximum absolute time
+      const hideTimer = setTimeout(() => setIsHidden(true), 1000)
+      return () => clearTimeout(hideTimer)
+    }, 10000) 
+    
     return () => clearTimeout(failsafe)
   }, [])
 
@@ -26,25 +32,25 @@ const LoadingScreen: React.FC<{ isGpuReady: boolean }> = ({ isGpuReady }) => {
   useEffect(() => {
     if (!isGpuReady) return;
 
+    // Mark as started once we actually have files in the queue
     if (total > 0 && !hasStarted) {
       setHasStarted(true)
     }
 
-    // THE FIX: Platform-agnostic typing for the timer! No more NodeJS errors!
-    let compileTimer: ReturnType<typeof setTimeout>;
-
-    if (hasStarted && progress === 100 && !active) {
-      compileTimer = setTimeout(() => {
+    // ZERO GUESSWORK: 
+    // Is downloading done? (progress === 100)
+    // AND did the Experience tell us it compiled and rendered? (isCubeReady === true)
+    if (hasStarted && progress === 100 && isCubeReady) {
         setIsFullyLoaded(true)
-        setTimeout(() => setIsHidden(true), 1000)
-      }, 2000)
+        const hideTimer = setTimeout(() => setIsHidden(true), 1000)
+        return () => clearTimeout(hideTimer)
     }
+  }, [isGpuReady, hasStarted, progress, total, isCubeReady])
 
-    return () => clearTimeout(compileTimer)
-  }, [isGpuReady, hasStarted, progress, active, total])
-
+  // Banish from DOM once faded out to save memory
   if (isHidden) return null;
 
+  // Prevent the "100 -> 0" flash by forcing 0 until it actually starts grabbing files
   const displayProgress = hasStarted ? Math.round(progress) : 0;
 
   return (
@@ -53,6 +59,7 @@ const LoadingScreen: React.FC<{ isGpuReady: boolean }> = ({ isGpuReady }) => {
         isFullyLoaded ? 'opacity-0 pointer-events-none' : 'opacity-100 pointer-events-auto'
       }`}
     >
+      {/* The Original Geometric Spinner */}
       <div className="relative flex h-16 w-16 animate-[spin_4s_linear_infinite] items-center justify-center">
           <div className="absolute inset-0 rotate-45 border border-red-500/40" />
           <div className="absolute inset-0 border border-red-500/40" />
@@ -66,16 +73,21 @@ const LoadingScreen: React.FC<{ isGpuReady: boolean }> = ({ isGpuReady }) => {
   )
 }
 
+// ========================================================
+// THE ROOT APPLICATION
+// ========================================================
 const App: React.FC = () => {
-  // @ts-ignore
+  // @ts-ignore - Drei types can sometimes be loose for this hook
   const GPUTier = useDetectGPU() 
   const setHardwareProfile = useExperience((state) => state.setHardwareProfile)
   
   const [isGpuReady, setIsGpuReady] = useState<boolean>(false)
 
+  // Wait for the hardware profile BEFORE mounting the heavy 3D assets
   useEffect(() => {
     if (GPUTier) {
       const isMobile = GPUTier.isMobile === true || window.innerWidth < 768;
+      // If mobile OR tier 1/0 integrated graphics
       const isWeak = isMobile || (typeof GPUTier.tier === 'number' && GPUTier.tier <= 1);
       
       setHardwareProfile(isMobile, isWeak)
@@ -87,6 +99,7 @@ const App: React.FC = () => {
     <>
       <LoadingScreen isGpuReady={isGpuReady} />
       
+      {/* We wait to mount the Experience until we know if we need the Mobile or Desktop models */}
       {isGpuReady && (
         <>
           <Experience />
