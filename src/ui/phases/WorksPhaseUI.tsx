@@ -4,19 +4,56 @@ import { useGSAP } from '@gsap/react'
 import { useExperience, MODES } from '../../stores/useExperience'
 
 // --- THE GRAND ARCHIVES ---
-const SHOWCASES = [
+
+// 1. The Media Types
+type MediaType = 'image' | 'video';
+
+interface MediaItem {
+  type: MediaType;
+  src: string;
+}
+
+// 2. The Project Blueprint
+interface Project {
+  subId: string;
+  name: string;
+  desc: string;
+  cover: string;
+  gallery: MediaItem[]; 
+  hasLink: boolean;
+  link?: string;
+}
+
+// 3. The Category Blueprint
+interface ShowcaseCategory {
+  id: string;
+  title: string;
+  subtitle: string;
+  colorHex: string;
+  bgPattern: string;
+  projects: Project[];
+}
+
+// 4. The Fully Transfigured Data
+const SHOWCASES: ShowcaseCategory[] = [
   {
     id: 'web',
     title: "DIGITAL REALMS",
     subtitle: "Web Architecture",
     colorHex: "#dc2626",
+    bgPattern: "", 
     projects: [
       {
         subId: 'alphatradezone',
         name: "AlphaTradeZone",
         desc: "High-frequency financial web platform designed with rigorous state management and zero-latency data visualization.",
-        cover: "/images/project1.jpg",
-        gallery: ["/images/project1.jpg", "/images/atz/2.jpg", "/images/atz/3.jpg", "/images/atz/4.jpg"],
+        cover: "/images/project1.jpg", 
+        gallery: [
+          { type: 'image', src: "/images/project1.jpg" },
+          { type: 'image', src: "/images/atz/2.jpg" },
+          { type: 'image', src: "/images/atz/3.jpg" },
+          { type: 'image', src: "/images/atz/4.jpg" }
+        ],
         hasLink: true,
         link: "https://rshiya.github.io/atz-land/" 
       },
@@ -24,8 +61,13 @@ const SHOWCASES = [
         subId: 'Architect',
         name: "3D Architect",
         desc: "A high-end, scroll-based 3D portfolio featuring complex camera and mesh animations and custom WebGL shaders.",
-        cover: "/images/3Darchitect/1.jpg",
-        gallery: ["/images/project2.jpg", "/images/3Darchitect/3.jpg","/images/3Darchitect/4.jpg","/images/3Darchitect/5.jpg"],
+        cover: "/images/3Darchitect/1.jpg", 
+        gallery: [
+          { type: 'image', src: "/images/project2.jpg" },
+          { type: 'image', src: "/images/3Darchitect/3.jpg" },
+          { type: 'image', src: "/images/3Darchitect/4.jpg" },
+          { type: 'image', src: "/images/3Darchitect/5.jpg" }
+        ],
         hasLink: true,
         link: "https://r3dpixelstudio.github.io/itsaboutasal/"
       }
@@ -36,21 +78,28 @@ const SHOWCASES = [
     title: "VISUAL ALCHEMY",
     subtitle: "3D & Motion",
     colorHex: "#3b82f6", 
+    bgPattern: "", 
     projects: [
       {
         subId: 'indiegame',
         name: "Indie Protocol",
         desc: "Experimental logic and procedural generation for an indie game concept. Focus on tight render loops and optimized draw calls.",
-        cover: "/images/vfx/vfx-1.jpg",
-        gallery: ["/images/vfx/Artboard2.jpg", "/images/project3.jpg"],
+        cover: "/images/vfx/vfx-1.jpg", 
+        gallery: [
+          { type: 'image', src: "/images/vfx/Artboard2.jpg" },
+          { type: 'image', src: "/images/project3.jpg" }
+        ],
         hasLink: false
       },
       {
         subId: 'logomotion',
         name: "Freelance VFX and CG",
         desc: "Logomotion, Presentation material, and particle systems baked down for real-time web deployment or in video format.",
-        cover: "/images/vfx/vfx-2.jpg",
-        gallery: ["/images/project1.jpg", "/images/project2.jpg"],
+        cover: "/images/vfx/vfx-2.jpg", 
+        gallery: [
+          { type: 'image', src: "/images/project1.jpg" },
+          { type: 'video', src: "/videos/sample.mp4" } // The Video Charm!
+        ],
         hasLink: false
       }
     ]
@@ -60,26 +109,34 @@ const SHOWCASES = [
     title: "KINETIC FORGING",
     subtitle: "Physical & Radio",
     colorHex: "#f59e0b", 
+    bgPattern: "", 
     projects: [
       {
         subId: 'networking',
         name: "Tower Networks",
         desc: "Deployment and engineering of radio tower networking systems and electric field mapping.",
-        cover: "/images/highVoltage and altitude/hva-1.jpg",
-        gallery: ["/images/project3.jpg", "/images/project1.jpg"],
+        cover: "/images/highVoltage and altitude/hva-1.jpg", 
+        gallery: [
+          { type: 'image', src: "/images/project3.jpg" },
+          { type: 'image', src: "/images/project1.jpg" }
+        ],
         hasLink: false
       },
       {
         subId: 'oroosi',
         name: "Procedural Oroosi",
         desc: "Recreating traditional Persian Oroosi stained-glass patterns as procedural textures in Houdini, utilizing complex domain math.",
-        cover: "/images/highVoltage and altitude/hva-2.jpg",
-        gallery: ["/images/project2.jpg", "/images/project3.jpg"],
+        cover: "/images/highVoltage and altitude/hva-2.jpg", 
+        gallery: [
+          { type: 'image', src: "/images/project2.jpg" },
+          { type: 'image', src: "/images/project3.jpg" }
+        ],
         hasLink: false
       }
     ]
   }
 ]
+
 // The Spinning Artifact
 const PersianNode = ({ colorHex, isActive }: { colorHex: string, isActive: boolean }) => {
   const nodeRef = useRef<HTMLDivElement>(null)
@@ -111,17 +168,20 @@ const WorksPhaseUI: React.FC = () => {
   
   const [activeCat, setActiveCat] = useState<string | null>(null)
   const [activeProj, setActiveProj] = useState<string | null>(null)
-  const [expandedImage, setExpandedImage] = useState<string | null>(null)
+  
+  // FIX: We now use expandedMedia instead of expandedImage
+  const [expandedMedia, setExpandedMedia] = useState<MediaItem | null>(null)
   
   const pendingProjTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
 
+  // Silencing Charm
   useEffect(() => {
-    if (activeCat !== null || expandedImage !== null) {
+    if (activeCat !== null || expandedMedia !== null) {
       document.body.classList.add('hide-global-nav');
     } else {
       document.body.classList.remove('hide-global-nav');
     }
-  }, [activeCat, expandedImage]);
+  }, [activeCat, expandedMedia]);
 
   useEffect(() => {
     return () => {
@@ -150,7 +210,7 @@ const WorksPhaseUI: React.FC = () => {
        masterTl.current.timeScale(2).reverse().then(() => {
           setActiveCat(null)
           setActiveProj(null)
-          setExpandedImage(null)
+          setExpandedMedia(null)
        })
     }
   }, [isExplore])
@@ -178,11 +238,8 @@ const WorksPhaseUI: React.FC = () => {
     })
   }, { scope: containerRef, dependencies: [activeCat, isMobile, isExplore] })
 
-  // 3. INNER PROJECT DIAGONAL MORPHING (Fully Synchronized!)
+  // 3. INNER PROJECT DIAGONAL MORPHING 
   useGSAP(() => {
-    // THE FIX: We removed the "if (!activeCat) return" trap. 
-    // This allows the projects to animate back to diagonal even when activeCat is null!
-    
     const t = gsap.timeline({ defaults: { ease: 'expo.inOut', overwrite: 'auto' } }) 
     
     SHOWCASES.forEach(cat => {
@@ -212,7 +269,6 @@ const WorksPhaseUI: React.FC = () => {
            } else if (isThisCatActive && activeProj !== null) {
               t.to(`.proj-wrapper-${proj.subId}`, { clipPath: hiddenClip, duration: 0.8, zIndex: 10 }, 0)
            } else {
-              // This smoothly triggers for ALL projects when the user clicks the "Shrink All" button!
               t.to(`.proj-wrapper-${proj.subId}`, { clipPath: diagonalClip, duration: 0.8, zIndex: 20 }, 0)
               t.to(`.proj-cover-${proj.subId}`, { height: '100%', duration: 0.8 }, 0)
               t.to(`.proj-title-${proj.subId}`, { autoAlpha: 0, y: 20, duration: 0.3 }, 0)
@@ -225,12 +281,12 @@ const WorksPhaseUI: React.FC = () => {
 
   // 4. The Immortal Lightbox
   useGSAP(() => {
-    if (expandedImage) {
+    if (expandedMedia) {
         gsap.to('.lightbox-modal', { autoAlpha: 1, pointerEvents: 'auto', scale: 1, duration: 0.4, ease: 'expo.out', overwrite: 'auto' })
     } else {
         gsap.to('.lightbox-modal', { autoAlpha: 0, pointerEvents: 'none', scale: 0.98, duration: 0.3, ease: 'power2.in', overwrite: 'auto' })
     }
-  }, { scope: containerRef, dependencies: [expandedImage] })
+  }, { scope: containerRef, dependencies: [expandedMedia] })
 
 
   const handleDoorClick = (catId: string, projId: string, e: React.MouseEvent) => {
@@ -262,7 +318,6 @@ const WorksPhaseUI: React.FC = () => {
   const handleShrinkCategory = (e: React.MouseEvent) => {
     e.stopPropagation();
     if (pendingProjTimer.current) clearTimeout(pendingProjTimer.current);
-    // Setting both to null triggers the Synchronized Reversion Charm!
     setActiveCat(null);
     setActiveProj(null);
   }
@@ -270,12 +325,12 @@ const WorksPhaseUI: React.FC = () => {
   return (
     <div ref={containerRef} className="fixed inset-0 z-40 pointer-events-none flex items-center justify-center p-4 md:p-8 max-w-[1800px] mx-auto overflow-hidden">
       
-      {/* PERSISTENT LIGHTBOX MODAL */}
+      {/* PERSISTENT LIGHTBOX MODAL WITH VIDEO SUPPORT */}
       <div className="lightbox-modal invisible opacity-0 absolute inset-0 z-[100] flex items-center justify-center bg-[#050000]/95 backdrop-blur-2xl pointer-events-none" 
-           onClick={() => setExpandedImage(null)}>
+           onClick={() => setExpandedMedia(null)}>
         
-        <div className="absolute top-6 right-6 md:top-10 md:right-10 cursor-pointer group p-4" 
-             onClick={(e) => { e.stopPropagation(); setExpandedImage(null); }}>
+        <div className="absolute top-6 right-6 md:top-10 md:right-10 cursor-pointer group p-4 z-50" 
+             onClick={(e) => { e.stopPropagation(); setExpandedMedia(null); }}>
             <div className="relative flex items-center justify-center w-8 h-8 md:w-12 md:h-12">
                 <div className="absolute inset-0 rotate-45 border border-white/20 group-hover:border-red-500 transition-colors duration-300" />
                 <div className="absolute inset-2 rotate-45 border border-white/10 group-hover:bg-red-500/20 transition-colors duration-300" />
@@ -283,7 +338,22 @@ const WorksPhaseUI: React.FC = () => {
             </div>
         </div>
 
-        <img src={expandedImage || ''} alt="Expanded Architecture" className="max-w-[90%] max-h-[85%] object-contain shadow-[0_0_80px_rgba(0,0,0,1)] border border-white/5" />
+        {expandedMedia?.type === 'video' ? (
+             <video 
+                src={expandedMedia.src} 
+                controls 
+                autoPlay 
+                playsInline
+                className="max-w-[90%] max-h-[85%] object-contain shadow-[0_0_80px_rgba(0,0,0,1)] border border-white/5" 
+                onClick={(e) => e.stopPropagation()} 
+             />
+        ) : (
+             <img 
+                src={expandedMedia?.src || ''} 
+                alt="Expanded Architecture" 
+                className="max-w-[90%] max-h-[85%] object-contain shadow-[0_0_80px_rgba(0,0,0,1)] border border-white/5" 
+             />
+        )}
       </div>
 
       {/* Main Container */}
@@ -293,6 +363,12 @@ const WorksPhaseUI: React.FC = () => {
             <div key={cat.id} 
                  className={`category-wrapper cat-${cat.id} flex-1 flex flex-col relative overflow-hidden pointer-events-none border border-white/5 bg-[#030000]/90 backdrop-blur-lg`}>
                
+               {/* THE BACKGROUND PERSIAN PATTERN */}
+               {cat.bgPattern && (
+                  <div className="absolute inset-0 z-0 opacity-[0.03] pointer-events-none mix-blend-screen"
+                       style={{ backgroundImage: `url(${cat.bgPattern})`, backgroundSize: 'cover', backgroundPosition: 'center' }} />
+               )}
+
                {/* Foyer Header */}
                <div className={`cat-header-${cat.id} flex items-center gap-4 p-5 cursor-pointer border-b border-white/5 relative z-40 pointer-events-auto hover:bg-white/5 transition-colors duration-300`}
                     onClick={() => handleCatHeaderClick(cat.id)}>
@@ -376,15 +452,31 @@ const WorksPhaseUI: React.FC = () => {
                                
                                <p className="text-xs md:text-sm text-gray-400 font-light leading-relaxed mb-6 tracking-widest max-w-3xl">{proj.desc}</p>
                                
+                               {/* 5. FIX: DYNAMIC GALLERY MAPPER */}
+                               {/* This now properly uses `media.src` and `media.type` instead of just `img`! */}
                                <div className="flex gap-4 overflow-x-auto custom-scrollbar pb-4 mb-auto">
-                                  {proj.gallery.map((img, i) => (
+                                  {proj.gallery.map((media, i) => (
                                      <div key={i} 
-                                          className="relative h-24 md:h-36 w-36 md:w-52 flex-shrink-0 overflow-hidden cursor-zoom-in group/img border border-white/5 bg-black"
-                                          onClick={(e) => { e.stopPropagation(); setExpandedImage(img); }}>
-                                         <img src={img} alt="gallery" className="w-full h-full object-cover opacity-60 group-hover/img:opacity-100 transition-opacity duration-300" />
-                                         <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover/img:opacity-100 transition-opacity duration-300 bg-black/40 backdrop-blur-sm">
-                                             <span className="text-white text-2xl font-light">⚲</span>
-                                         </div>
+                                          className="relative h-24 md:h-36 w-36 md:w-52 flex-shrink-0 overflow-hidden cursor-pointer group/img border border-white/5 bg-black"
+                                          onClick={(e) => { e.stopPropagation(); setExpandedMedia(media); }}>
+                                         
+                                         {media.type === 'video' ? (
+                                             <video src={media.src} muted playsInline preload="metadata" className="w-full h-full object-cover opacity-60 group-hover/img:opacity-100 transition-opacity duration-300 pointer-events-none" />
+                                         ) : (
+                                             <img src={media.src} alt="gallery" className="w-full h-full object-cover opacity-60 group-hover/img:opacity-100 transition-opacity duration-300 pointer-events-none" />
+                                         )}
+                                         
+                                         {media.type === 'video' ? (
+                                             <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10">
+                                                 <div className="w-10 h-10 border border-white/40 bg-black/50 backdrop-blur-md rounded-full flex items-center justify-center pl-1 group-hover/img:border-white group-hover/img:scale-110 transition-all duration-500 shadow-xl">
+                                                     <span className="text-white text-sm">▶</span>
+                                                 </div>
+                                             </div>
+                                         ) : (
+                                             <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover/img:opacity-100 transition-opacity duration-300 bg-black/40 backdrop-blur-sm pointer-events-none">
+                                                 <span className="text-white text-2xl font-light">⚲</span>
+                                             </div>
+                                         )}
                                      </div>
                                   ))}
                                </div>
